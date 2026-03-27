@@ -1,0 +1,530 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-body);
+}
+
+/* HEADER */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #0F172A;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+}
+
+/* BOTÃO HAMBÚRGUER */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1200; /* Fica acima da sidebar quando aberta */
+
+}
+
+.bar {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+/* X ANIMADO */
+.menu-toggle.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+.menu-toggle.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* SIDEBAR NA ESQUERDA */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0; /* Alinhado à esquerda */
+  width: 280px;
+  height: 100%;
+  background-color: #111;
+  z-index: 1050;
+  padding: 100px 30px;
+  /* Escondido para a esquerda */
+  transform: translateX(-100%); 
+  transition: transform 0.4s ease-in-out;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.nav-links {
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 20px 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* OVERLAY */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s;
+  z-index: 1040;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/*Banner*/
+
+
+/* Configurações do Main */
+main {
+    width: 100%;
+    /* Se o seu navbar for FIXO, descomente a linha abaixo e use a altura do seu menu */
+    /* padding-top: 60px; */ 
+}
+
+/* O Container do Banner */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 80vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* IMPORTANTE: A cor abaixo deve ser a mesma do resto do seu site */
+    background-color: #0b111d;
+}
+
+/* O Vídeo de Fundo */
+.video-fundo {
+   position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%; 
+    min-height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    
+    /* ESSA É A MÁGICA: Faz o vídeo sumir suavemente em degradê */
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* O Sombreado (Overlay) */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradiente para dar profundidade e ajudar na transição */
+    background: linear-gradient(
+        to bottom, 
+        rgba(11, 17, 29, 0.2) 0%, 
+        transparent 50%, 
+        #0b111d 100%
+    );
+    z-index: 2;
+}
+
+/* Conteúdo (Texto e Botão) */
+.conteudo {
+    position: relative;
+    z-index: 3; /* Acima do vídeo e do overlay */
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.conteudo h1 {
+    font-size: clamp(2rem, 5vw, 4rem); /* Fonte que se ajusta ao tamanho da tela */
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.conteudo p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+/* Botão de Estilo Esportivo */
+.btn-cta {
+    padding: 15px 35px;
+    background-color: #e63946; /* Vermelho vibrante */
+    color: white;
+    border: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: #fff;
+    color: #e63946;
+    transform: translateY(-3px);
+}
+
+/*carrossel/card*/
+
+/* VARIÁVEIS DE CORES - Altere aqui para personalizar */
+:root {
+  --bg-body: #0f172a;        /* Fundo da página */
+  --bg-card: #1e293b;        /* Fundo do card */
+  --bg-overlay: rgba(15, 23, 42, 0.95); /* Cor da aba que sobe */
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --accent-color: #38bdf8;   /* Cor dos links e detalhes */
+  --card-width: 300px; /* Largura de cada card */
+}
+
+#noticias > h1 {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    color: var(--text-main);
+}
+
+
+
+
+
+/* CONTAINER DO CARROSSEL */
+.carousel-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 30px; /* Espaço para não cortar a sombra */
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  
+  /* Esconde a barra de rolagem no Chrome/Safari/Edge */
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Esconde a barra de rolagem no Firefox e IE */
+.carousel-track {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ESTILO DO CARD */
+.card {
+  flex: 0 0 var(--card-width);
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ÁREA DA IMAGEM */
+.card-image-area {
+  position: relative;
+  height: 200px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.card-image-area img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ABA DE DESCRIÇÃO (A MÁGICA) */
+.card-description-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%; /* Ocupa a área da imagem toda ao subir */
+  background: var(--bg-overlay);
+  color: var(--text-main);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  /* Estado inicial: escondido abaixo da imagem */
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Quando passa o mouse no card, a aba sobe */
+.card:hover .card-description-overlay {
+  transform: translateY(0);
+}
+
+.card-description-overlay p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.read-more-btn {
+  margin-top: 15px;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* RODAPÉ DO CARD (TEXTO FIXO) */
+.card-footer {
+  padding: 18px;
+}
+
+.card-footer h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card-footer p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover { background: #38bdf8; }
+.prev { left: -10px; }
+.next { right: -10px; }
+
+@keyframes scroll-infinito {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); } /* Ajuste conforme o número de cards */
+}
+
+/* Aplique isso na track se quiser movimento contínuo */
+/* Nota: Para isso ser fluido, você precisaria duplicar os cards no HTML */
+.carousel-track-animada {
+  display: flex;
+  animation: scroll-infinito 20s linear infinite;
+}
+
+.carousel-track-animada:hover {
+  animation-play-state: paused; /* Para a animação quando o mouse está em cima */
+}
+
+/*Banner sobre nos*/
+
+.sobre-nos-banner {
+   display: flex;
+    width: 60%; /* Dica: 50% pode ficar muito apertado para texto na lateral */
+    height: 500px;
+    flex-direction: column;
+    /* MUDANÇA AQUI: Alinha os itens (logo, h2, p) à esquerda */
+    align-items: flex-start; 
+    justify-content: center; /* Mantém centralizado apenas na vertical (meio do card) */
+    margin: auto;
+    /* MUDANÇA AQUI: Alinha as linhas de texto à esquerda */
+    text-align: left; 
+    padding: 40px; /* Adiciona um respiro interno para o texto não colar na borda do card */
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/selefla.webp');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    cursor: pointer;
+    
+}
+
+#sobre-itens > button {
+    width: 200px;
+    height: 50px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Borda fina e semi-transparente */
+    font-size: 15px;
+    font-weight: bold;
+    font-family: verdana, sans-serif;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+
+    /* O SEGREDO DO MODERNO: Fundo translúcido */
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(10px); /* Desfoca o que está atrás do botão */
+    
+    /* Suavidade total */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* EFEITO DE HOVER MODERNO */
+#sobre-itens > button:hover {
+    background: rgba(255, 255, 255, 0.25); /* Fica mais clarinho */
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.05); /* Um zoom leve só no botão */
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* EFEITO DE "CLIQUE" */
+#sobre-itens > button:active {
+    transform: scale(0.95); /* Ele "encolhe" levemente ao clicar */
+}
+
+
+#sobre-itens > h2{
+  font-size: 35px;
+}
+
+#sobre-itens > p {
+ font-family: 'Verdana', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #ffffff;
+    max-width: 500px; /* Diminuir isso ajuda a manter o texto "ao lado" e não espalhado */
+    margin-left: 0;   /* Garante que não haja margem automática à esquerda */
+    
+}
+
+.atletas {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os itens pulem para a linha de baixo */
+    justify-content: center; /* Centraliza os cards */
+    gap: 20px; /* Espaço entre os cards */
+}
+
+.atletas h1 {
+    width: 100%;      /* Força o H1 a ocupar a linha inteira */
+    text-align: center; /* Centraliza o texto do título */
+    margin-bottom: 10px; /* Dá um espaço entre o título e os cards */
+    color: white;
+}
+
+.jogadores-card {
+  width: 300px;
+  background-color: var(--bg-card);
+  border-radius: 20px;
+  margin: 10px;
+  overflow: hidden;
+  font-family: sans-serif;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  /* A ÚNICA TRANSIÇÃO QUE IMPORTA AGORA: O Card todo */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+.jogadores-card:hover {
+ /* O card inteiro cresce 5%, e tudo o que está dentro acompanha */
+  transform: scale(1.05); 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.jogadores-card img {
+ width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  /* IMPORTANTE: Removi o transition e o transform daqui! */
+}
+
+
+
+.jogadores-texto {
+  padding: 10px;
+  color: white;
+}
+
+.jogadores-texto h4 {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.jogadores-texto p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+

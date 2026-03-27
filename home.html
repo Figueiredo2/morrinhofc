@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/home.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <button class="menu-toggle" aria-label="Abrir menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <div class="logo">
+                <a href="home.html"><img src="img/Morrinho logo.png" alt="Logo"></a>
+            </div>
+
+            <div style="width: 30px;"></div>
+        </nav>
+    </header>
+
+    <div class="menu-overlay"></div>
+
+    <aside class="sidebar">
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="jogadores.html">Jogadores</a></li>
+            <li><a href="#">Noticias</a></li>
+            <li><a href="#">Sobre nós</a></li>
+        </ul>
+    </aside>
+
+    <nav class="navbar">
+    </nav>
+
+    <main>
+        <section class="hero-banner">
+            <video autoplay muted loop playsinline class="video-fundo">
+                <source src="img/31968211-preview.mp4" type="video/mp4">
+            </video>
+
+            <div class="overlay"></div>
+
+            <div class="conteudo">
+                <img src="img/Morrinho logo.png" alt="" width="150px" >
+                <h1>MORRINHO FC</h1>
+                <p>Onde a raça encontra o destino.</p>
+            </div>
+        </section>
+
+        <section id="noticias">
+            <section id="noticias">
+                <h1>Notícias</h1>
+
+                <div class="carousel-wrapper">
+                    <button class="nav-btn prev" onclick="sideScroll('prev')">❮</button>
+                    <button class="nav-btn next" onclick="sideScroll('next')">❯</button>
+
+                    <div class="carousel-track" id="track">
+                        <div class="carousel-track">
+
+                            <article class="card">
+                                <div class="card-image-area">
+                                    <img src="img/mauro-shampoo-ibis-e1704995426520.webp" alt="Notícia">
+
+                                    <div class="card-description-overlay">
+                                        <p>O jogador foi destaque negativo na partida de ontem após perder três gols
+                                            feitos
+                                            na pequena área.</p>
+                                        <a href="#" class="read-more-btn">Ver Detalhes →</a>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer">
+                                    <h3>Pereba: Pereba do dia</h3>
+                                    <p>Veja quem foi o pior do dia</p>
+                                </div>
+                            </article>
+
+                            <article class="card card-eventos">
+                                <div class="card-image-area"
+                                    style="background-color: #3fb1d2; display: flex; align-items: center; justify-content: center; flex-direction: column; color: white;">
+                                    <div style="font-size: 50px;">📅</div> <strong
+                                        style="letter-spacing: 2px;">EVENTOS</strong>
+
+                                    <div class="card-description-overlay">
+                                        <p>Confira as datas dos próximos confrontos e treinos abertos do MorrinhoFC para
+                                            esta temporada.</p>
+                                        <a href="#" class="read-more-btn"
+                                            style="color: white; border-bottom: 1px solid white;">Ver Agenda →</a>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer">
+                                    <h3>Próximos eventos</h3>
+                                    <p>Veja a programação do MorrinhoFC</p>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="card-image-area">
+                                    <img src="img/neymar.jfif" alt="Notícia">
+                                    <div class="card-description-overlay">
+                                        <p>Nova contratação chega ao clube prometendo raça e muitos gols para a torcida.
+                                        </p>
+                                        <a href="#" class="read-more-btn">Ver Detalhes →</a>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <h3>Tabela de lideres</h3>
+                                    <p>Anúncio oficial da diretoria</p>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="card-image-area">
+                                    <img src="img/leop.jfif" alt="Notícia">
+                                    <div class="card-description-overlay">
+                                        <p>Nova contratação chega ao clube prometendo raça e muitos gols para a torcida.
+                                        </p>
+                                        <a href="#" class="read-more-btn">Ver Detalhes →</a>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <h3>Léo Pereira</h3>
+                                    <p>Novo contratado do MorrinhoFc</p>
+                                </div>
+                            </article>
+                            
+                            
+
+                        </div>
+                    </div>
+            </section>
+
+            
+
+        <section class="sobre-nos-banner">
+            <div id="sobre-itens">
+
+            
+            <img src="img/Morrinho logo.png" alt="" width="160px" height="180px">
+            <h2>Sobre nós</h2>
+            <p>Desde 1999, mantendo a média de 10% de futebol e 90% de resenha. O Morrinho FC é resistência. É o joelho ralado, o drible desconcertante e aquele churrasco que ninguém quer ir embora. Já mudou o governo, mudou a moeda, mas a nossa pelada continua sagrada. Respeita quem viu o milênio virar dentro das quatro linhas!</p>
+
+            <button>Saiba mais</button>
+            </div>
+        </section>
+
+        <section class="atletas">
+            <h1>Atletas</h1>
+            <div class="jogadores-card">
+                <img src="img/bento.jfif" alt="">
+                <div class="jogadores-texto">
+                    <h4>Bento</h4>
+                    <p>Goleiro-GK</p>
+                </div>
+            </div>
+
+            <div class="jogadores-card">
+                <img src="img/pedrofla.webp" alt="">
+                <div class="jogadores-texto">
+                    <h4>Pedro</h4>
+                    <p>Atacante-ATA</p>
+                </div>
+            </div>
+
+            <div class="jogadores-card">
+                <img src="img/neymar.jfif" alt="">
+                <div class="jogadores-texto">
+                    <h4>Neymar jr</h4>
+                    <p>Meio Campo-MC</p>
+                </div>
+            </div>
+
+            <div class="jogadores-card">
+                <img src="img/vinijr.jfif" alt="">
+                <div class="jogadores-texto">
+                    <h4>Bento</h4>
+                    <p>Ponta Esquerda-PE</p>
+                </div>
+            </div>
+           
+        </section>
+
+    </main>
+
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>
